@@ -7,7 +7,7 @@
   <title>Составить комплексный заказ | Студия нейросетей</title>
   <meta name="description" content="Соберите семейный архив, серию карточек товара или корпоративное поздравление. Посмотрите работы и запросите смету по выбранному составу">
   <link rel="stylesheet" href="project.css">
-  <script defer src="project.js"></script>
+  <script defer src="project.js?v=orders3"></script>
 </head>
 <body>
   <header class="frame"><a class="brand" href="../../">Студия нейросетей</a><a href="../">Портфолио ↗</a></header>
@@ -37,12 +37,12 @@
           </div>
           <label class="note-label" for="note">Что важно учесть? <small>По желанию</small></label><textarea rows="2" maxlength="250" id="note"></textarea>
           <div class="summary" aria-live="polite" id="summary"></div>
-          <button class="button" id="submit" type="submit">Запросить расчёт в Telegram ↗</button>
-          <p class="hint">Откроется черновик сообщения мастеру. Проверить и отправить его сможете в Telegram</p>
-        </form>
+          <button class="button" id="submit" type="submit">Подготовить заявку</button>
+          <p class="hint">Скопируйте подготовленный текст и отправьте его боту. Бот покажет номер после подтверждения заявки</p>
+        <div id="handoff" hidden><label>Текст для бота<textarea id="draft" rows="6" readonly></textarea></label><button type="button" class="button" id="copy">Скопировать текст</button> <a class="button" id="openbot">Открыть бот заказов ↗</a><p role="status" id="copied"></p></div></form>
       </section>
     </div>
-    <noscript><h1>Комплексный заказ</h1><p>Образцы семейных альбомов, карточек для маркетплейсов и корпоративных подарков доступны в <a href="../">портфолио</a>. Для расчёта сообщите мастеру состав проекта, количество и нужную дату</p><p><a href="https://t.me/partner_direct">Написать мастеру в Telegram ↗</a></p></noscript>
+    <noscript><h1>Комплексный заказ</h1><p>Образцы семейных альбомов, карточек для маркетплейсов и корпоративных подарков доступны в <a href="../">портфолио</a>. Для расчёта сообщите мастеру состав проекта, количество и нужную дату</p><p><a href="https://t.me/studiya_neyrosetei_zakaz_bot?start=menu">Оформить в боте ↗</a></p></noscript>
   </main>
   <footer class="frame"><a href="../">← Все 34 образца</a><a href="https://t.me/studiya_neyrosetei/16">Условия заказа ↗</a></footer>
 </body></html>

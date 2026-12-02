@@ -111,7 +111,21 @@ el("request").addEventListener("submit", event => {
   if (el("date").value) lines.push("Нужен к " + el("date").value.split("-").reverse().join(".") + ".");
   if (el("note").value.trim()) lines.push(el("note").value.trim());
   lines.push("Подскажите стоимость по выбранным работам, срок и какой образец смогу согласовать до изготовления всей серии.");
-  location.assign("https://t.me/partner_direct?text=" + encodeURIComponent(lines.join("\n")));
+  const keys = pack.samples.filter((_, i) => parts.includes(pack.parts[i])).map(sample => sample[0].replace("-", "_"));
+  el("openbot").href = "https://t.me/studiya_neyrosetei_zakaz_bot?start=cart_" + [...new Set(keys)].join("_");
+  el("draft").value = lines.join("\n");
+  el("handoff").hidden = false;
+  el("draft").focus();
+});
+el("request").addEventListener("input", () => { el("handoff").hidden = true; el("copied").textContent = ""; });
+el("copy").addEventListener("click", async () => {
+  el("draft").select();
+  try {
+    await navigator.clipboard.writeText(el("draft").value);
+    el("copied").textContent = "Текст скопирован. Откройте бота, нажмите «Старт» и вставьте текст в чат";
+  } catch {
+    el("copied").textContent = "Текст выделен. Скопируйте его и вставьте в чат бота";
+  }
 });
 refresh();
 el("project").hidden = false;
