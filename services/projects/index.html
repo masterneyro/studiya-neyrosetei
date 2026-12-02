@@ -1,0 +1,48 @@
+﻿<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f3eb">
+  <title>Составить комплексный заказ | Студия нейросетей</title>
+  <meta name="description" content="Соберите семейный архив, серию карточек товара или корпоративное поздравление. Посмотрите работы и запросите смету по выбранному составу">
+  <link rel="stylesheet" href="project.css">
+  <script defer src="project.js"></script>
+</head>
+<body>
+  <header class="frame"><a class="brand" href="../../">Студия нейросетей</a><a href="../">Портфолио ↗</a></header>
+  <main class="frame">
+    <nav class="chooser" aria-label="Выберите проект">
+      <a href="?set=family" data-package="family">Семейный архив</a>
+      <a href="?set=market" data-package="market">Карточки товаров</a>
+      <a href="?set=team" data-package="team">Подарки для компании</a>
+    </nav>
+    <div id="project" hidden>
+      <section class="hero">
+        <div class="hero-copy"><h1 id="title"></h1><p id="lead"></p><a class="button" href="#brief">Собрать свой комплект ↓</a></div>
+        <a class="hero-image" id="featured"><img id="photo" width="1000" height="640" alt=""><span id="caption"></span></a>
+      </section>
+      <section class="works" aria-labelledby="sample-title">
+        <div class="section-title"><h2 id="sample-title">Посмотрите результат</h2><p>Демонстрационные работы студии</p></div>
+        <div id="samples" class="samples"></div>
+      </section>
+      <section class="review"><h2>Что вы согласуете</h2><ol id="steps"></ol></section>
+      <section class="brief" id="brief" aria-labelledby="brief-title">
+        <div class="intro"><h2 id="brief-title">Соберите свой комплект</h2><p id="brief-lead"></p><p class="terms">До начала работы мастер предложит состав заказа, стоимость и срок. Вы сможете уточнить объём и принять решение</p></div>
+        <form id="request">
+          <fieldset id="parts"><legend>Что включить в расчёт?</legend><div id="choices"></div></fieldset>
+          <div class="fields">
+            <label><span id="scale-label"></span><input id="scale" type="number" step="1" min="1" max="99999" inputmode="numeric" placeholder="Например, 12"></label>
+            <label>Когда нужен результат?<input type="date" id="date"></label>
+          </div>
+          <label class="note-label" for="note">Что важно учесть? <small>По желанию</small></label><textarea rows="2" maxlength="250" id="note"></textarea>
+          <div class="summary" aria-live="polite" id="summary"></div>
+          <button class="button" id="submit" type="submit">Запросить расчёт в Telegram ↗</button>
+          <p class="hint">Откроется черновик сообщения мастеру. Проверить и отправить его сможете в Telegram</p>
+        </form>
+      </section>
+    </div>
+    <noscript><h1>Комплексный заказ</h1><p>Образцы семейных альбомов, карточек для маркетплейсов и корпоративных подарков доступны в <a href="../">портфолио</a>. Для расчёта сообщите мастеру состав проекта, количество и нужную дату</p><p><a href="https://t.me/partner_direct">Написать мастеру в Telegram ↗</a></p></noscript>
+  </main>
+  <footer class="frame"><a href="../">← Все 34 образца</a><a href="https://t.me/studiya_neyrosetei/16">Условия заказа ↗</a></footer>
+</body></html>
