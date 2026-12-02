@@ -35,7 +35,7 @@ function backLink(key = "", label = "Все услуги") {
 }
 
 function renderHome() {
-  return `<h1>Что хотите сделать?</h1><p class="intro">Выберите, для кого готовите работу</p><nav class="menu" aria-label="Рубрики услуг">${Object.entries(data.categories).map(([key, title]) => categoryLink(key, title)).join("")}</nav>`;
+  return `<h1>Что хотите сделать?</h1><p><a class="section-link" href="./services/">Посмотреть образцы всех работ ↗</a></p><p class="intro">Выберите, для кого готовите работу</p><nav class="menu" aria-label="Рубрики услуг">${Object.entries(data.categories).map(([key, title]) => categoryLink(key, title)).join("")}</nav>`;
 }
 
 function renderGroup(key) {
@@ -47,11 +47,11 @@ function renderGroup(key) {
   return `${backLink(parent, isWinterSection ? "Для Нового года" : "Все услуги")}<h1>${escapeHtml(groups[key])}</h1><p class="intro">${summaries[key]}</p>${links}<a class="section-link" href="https://t.me/studiya_neyrosetei/${channelPosts[key]}" data-telegram>Открыть рубрику в канале ↗</a>`;
 }
 
-function sampleFor(number) {
+function sampleFor(key, number) {
   if (number === 36) {
     return `<figure class="sample"><h2>Посмотрите образец</h2><video controls playsinline preload="none" poster="./assets/glass.jpg" aria-label="Анимация янтарного стакана"><source src="./assets/glass.mp4" type="video/mp4">Откройте <a href="https://t.me/studiya_neyrosetei/13" data-telegram>ролик в канале</a></video><figcaption>«Янтарное стекло» - демонстрация на созданном с ИИ изображении</figcaption></figure>`;
   }
-  if (number === 9) {
+  if (key === "party" && number === 9) {
     return `<figure class="sample"><h2>Послушайте образец</h2><audio controls preload="none" aria-label="Фрагмент песни Пряник для бабушки"><source src="./assets/song.mp3" type="audio/mpeg">Откройте <a href="https://t.me/studiya_neyrosetei/15" data-telegram>песню в канале</a></audio><figcaption>«Пряник для бабушки» - фрагмент песни в подарок</figcaption></figure>`;
   }
   return "";
@@ -62,7 +62,7 @@ function renderService(key, service) {
   const questionList = questions.match(/[^?]+\?/g) || [questions];
   const draft = `Здравствуйте! Меня интересует услуга «${title}».\n\n${questions}\nК какой дате нужен результат?`;
   const orderUrl = `https://t.me/partner_direct?text=${encodeURIComponent(draft)}`;
-  return `${backLink(key, groups[key])}<h1>${escapeHtml(title)}</h1><p class="detail-lead">${sentence(result)}</p>${sampleFor(number)}<section class="panel"><h2>Для расчёта заказа</h2><ul class="questions">${questionList.map((question) => `<li>${escapeHtml(question.trim())}</li>`).join("")}</ul><p class="price-note">Состав работы, срок и стоимость согласуем после знакомства с задачей</p></section><div class="order-actions"><p class="order-caption">В личном сообщении можно дополнить заявку и приложить материалы</p><a class="action" href="${escapeHtml(orderUrl)}" data-telegram>Обсудить заказ ↗</a></div>`;
+  return `${backLink(key, groups[key])}<h1>${escapeHtml(title)}</h1><p class="detail-lead">${sentence(result)}</p><p><a class="action" href="./services/examples/${key}-${number}/">Открыть образец работы ↗</a></p>${sampleFor(key, number)}<section class="panel"><h2>Для расчёта заказа</h2><ul class="questions">${questionList.map((question) => `<li>${escapeHtml(question.trim())}</li>`).join("")}</ul><p class="price-note">Состав работы, срок и стоимость согласуем после знакомства с задачей</p></section><div class="order-actions"><p class="order-caption">В личном сообщении можно дополнить заявку и приложить материалы</p><a class="action" href="${escapeHtml(orderUrl)}" data-telegram>Обсудить заказ ↗</a></div>`;
 }
 
 function renderTerms() {
