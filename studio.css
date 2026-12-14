@@ -1,0 +1,92 @@
+/* Shared typography, controls and responsive rhythm for the catalogue and its works. */
+:root {
+  --surface:#fff;
+  --ink:#10151d;
+  --muted:#525d69;
+  --edge:#dce1e6;
+  --mist:#f1f4f7;
+  --night:#061523;
+  --gold:#ffc15a;
+  --accent:#8a4500;
+  --space:clamp(16px,4.7vw,80px);
+  --gap:clamp(12px,1.7vw,28px);
+  --section:clamp(42px,6.6vw,104px);
+  --max:1536px;
+  --sans:"Segoe UI Variable","Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+  --serif:Georgia,"Times New Roman",serif;
+  font:16px/1.48 var(--sans);
+  color:var(--ink);
+  background:var(--surface);
+  text-rendering:optimizeLegibility;
+  scroll-padding-top:var(--space);
+  -webkit-text-size-adjust:100%;
+}
+*,:before,:after{box-sizing:border-box}
+body,h1,h2,h3,p,figure,blockquote{margin:0}
+body{overflow-wrap:break-word}
+img,video{max-width:100%;height:auto;display:block}
+audio{max-width:100%;width:100%}
+button,select,input,textarea{font:inherit;color:inherit;max-width:100%;min-width:0}
+button,summary,select{cursor:pointer}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:where(:hover){text-decoration:underline}
+:focus-visible{outline:3px solid #1972d1;outline-offset:4px}
+main:focus{outline:none}
+h1,h2,h3{font-weight:620;letter-spacing:-.043em;line-height:1.08;text-wrap:balance;overflow-wrap:anywhere}
+h1{font-size:clamp(38px,5.25vw,80px)}
+h2{font-size:clamp(30px,3.8vw,56px)}
+h3{font-size:clamp(21px,2.1vw,31px);letter-spacing:-.027em}
+h1 em,h2 em{font-family:var(--serif);font-weight:400}
+p,li{max-width:65ch;text-wrap:pretty}
+::selection{background:var(--gold);color:var(--night)}
+.frame,.app-shell{width:min(100% - var(--space)*2,var(--max));margin-inline:auto}
+.mast {display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:clamp(14px,1.9vw,28px);border-bottom:1px solid var(--edge)}
+.mast a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center;font-size:clamp(14px,1.15vw,18px);font-weight:600;line-height:1.16;letter-spacing:-.02em}
+.mast .brand{gap:clamp(9px,1vw,15px);font-size:clamp(19px,1.85vw,27px);letter-spacing:-.047em}
+.mast .brand img{width:clamp(40px,3.9vw,56px);aspect-ratio:1;border-radius:50%;flex:none}
+.mast a:not(.brand){text-align:right}
+.mast a:not(.brand):hover{text-decoration:underline}
+.studio-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;column-gap:20px;row-gap:2px;border-top:1px solid var(--edge);margin-top:var(--section);padding-block:20px max(28px,env(safe-area-inset-bottom));font-size:15px;color:var(--muted)}
+.studio-foot a{display:flex;align-items:center;min-height:44px;color:var(--ink);font-weight:550;text-decoration:none}
+.studio-foot a:hover{text-decoration:underline}
+.action,.secondary,.button,.solid,.sample-brief>a,a[data-studio-order]:not(.direct-order,.secondary),a.primary,.order .btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:13px 20px;min-height:48px;line-height:1.25;
+  border:1px solid transparent;border-radius:5px;
+  font-size:clamp(16px,1.2vw,18px);font-family:var(--sans);font-weight:600;
+  text-decoration:none;text-align:center;letter-spacing:-.015em;
+  color:var(--surface);background:var(--ink);
+}
+.secondary{color:var(--ink);background:transparent;border-color:var(--edge)}
+:is(.solid,.action,.secondary,.button,.sample-brief>a,a[data-studio-order]:not(.direct-order),.order .btn):hover{color:var(--night);background:var(--gold);border-color:transparent;text-decoration:none}
+:is(button,input):disabled{opacity:.5;cursor:not-allowed}
+.kicker,.eyebrow,.tag,.label,.section-label{color:var(--accent);font-size:13px;letter-spacing:.065em;line-height:1.3;text-transform:uppercase;font-weight:650}
+.lead,.intro:not(div){font-size:clamp(17px,1.48vw,22px);line-height:1.43;letter-spacing:-.014em;color:var(--muted)}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3.2vw,50px) var(--gap)}
+:where(.showpiece,.project-tile,.set,.hero-works a,.sample-link,.work .visual,.service-card .thumbnail,.sample,.hero-image) {display:block;text-decoration:none;color:inherit}
+.picture{position:relative;display:block;aspect-ratio:1;background:var(--mist);overflow:hidden}
+.picture img{display:block;width:100%;height:100%;object-fit:cover}
+.showpiece strong,.project-tile strong,.sample strong,.hero-works span{display:block;font-weight:620;line-height:1.16;letter-spacing:-.028em;font-size:clamp(18px,1.8vw,28px);overflow-wrap:anywhere}
+.showpiece small,.project-tile small,.hero-works small{display:block;font-weight:400;color:var(--muted);font-size:clamp(15px,1.15vw,18px);line-height:1.38;margin-top:5px;letter-spacing:-.012em}
+.showpiece .picture,.project-tile .picture,.sample .picture,.hero-works .picture{margin-bottom:clamp(10px,1.1vw,17px)}
+.showpiece:hover strong,.set:hover h3,.project-tile:hover strong,.sample:hover strong,.hero-works a:hover span{text-decoration:underline}
+@media(min-width:1500px){:root{--space:78px}}
+@media(max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+  :root{--space:16px;--gap:12px}
+  .mast{padding-block:11px;gap:10px}
+  .mast .brand{font-size:19px}
+  .studio-foot{font-size:14px}
+  .showpiece strong,.project-tile strong,.sample strong,.hero-works span{font-size:clamp(16px,4.2vw,19px)}
+  .showpiece small,.project-tile small,.hero-works small{font-size:14px}
+  .tiles{row-gap:23px}
+  .kicker,.eyebrow,.tag,.label,.section-label{font-size:12px}
+}
+@media(max-width:380px){:root{--space:12px;--gap:10px}.mast .brand{font-size:18px;gap:8px}.mast .brand img{width:36px}}
+@media(max-width:340px){.mast .brand{font-size:16px}.mast a:not(.brand){font-size:13px}.mast .brand img{width:33px}}
+@media(prefers-reduced-motion:no-preference) and (hover:hover){
+  .picture img{transition:transform .45s cubic-bezier(.15,.55,.3,1)}
+  a:hover>.picture img,.work:has(.sample-link:hover) .picture img{transform:scale(1.035)}
+  .action,.secondary,.button,.solid,.sample-brief>a,a[data-studio-order],.order .btn{transition:color .16s ease,background-color .16s ease,border-color .16s ease}
+}
+

@@ -1,1 +1,21 @@
-﻿a[data-studio-order],.sample-brief>a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:#252921!important;color:#fff!important;padding:10px 16px!important;border-radius:4px!important;border:1px solid #252921!important;text-decoration:none!important;font:600 15px/1.25 "Segoe UI",Arial,sans-serif!important}.sample-brief{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:35px 0 6px;padding:22px;border:1px solid #cac5b7;background:#f6f2e7;color:#27271f;text-align:left}.sample-brief strong{display:block;font:normal 27px/1.12 Georgia,serif}.sample-brief p{color:#555548;font:15px/1.44 "Segoe UI",Arial,sans-serif;margin:8px 0 0;max-width:50ch}.sample-brief>a{flex:none}.sample-brief a:focus-visible,a[data-studio-order]:focus-visible{outline:3px solid #406acb;outline-offset:3px}@media(max-width:640px){.sample-brief{display:grid;padding:16px}.sample-brief>a{justify-self:start}}
+/* Same order URL and original brief for every service, in a shared layout. */
+.sample-brief,.family .order,.party-40 .order{
+  border-top:1px solid var(--edge);
+  margin-top:var(--section);
+  display:grid;
+  grid-template-columns:minmax(0,1.3fr) minmax(240px,1fr);
+  gap:20px clamp(24px,4vw,70px);
+  align-items:start;
+  padding-top:clamp(24px,3vw,46px);
+  padding-bottom:clamp(24px,4vw,64px)
+}
+.sample-brief strong,.family .order h2{display:block;font:600 clamp(28px,3.3vw,46px)/1.07 var(--sans);letter-spacing:-.043em}
+.sample-brief p,.family .order p{font-size:clamp(16px,1.4vw,20px);line-height:1.45;color:var(--muted)}
+.sample-brief>a{justify-self:end}
+.family .order p{margin:0}
+.family .order .btn{grid-column:2;justify-self:start}
+.example .sample-brief+.reference{margin-top:0}
+@media(max-width:720px){
+  .sample-brief,.family .order,.party-40 .order{grid-template-columns:1fr;gap:12px}
+  .sample-brief>a,.family .order .btn{grid-column:auto;justify-self:stretch}
+}

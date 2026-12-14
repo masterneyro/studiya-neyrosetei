@@ -2,7 +2,7 @@
 
 const data = window.STUDIO_CATALOG;
 const content = document.getElementById("content");
-const telegram = window.Telegram?.WebApp;
+let telegram;
 const groups = { ...data.categories, ...data.winter };
 const summaries = {
   business: "Боты, расчёты, таблицы и видео для работы",
@@ -25,7 +25,7 @@ function sentence(value) {
   return escapeHtml(value.replace(/\.$/, ""));
 }
 
-const covers = { business: "business-22", family: "family-1", party: "party-63", winter: "gifts-101", market: "market-36", santa: "santa-95", gifts: "gifts-101", games: "games-2", team: "team-96" };
+const covers = { business: "business-22", family: "family-1", party: "party-63", winter: "gifts-106", market: "market-71", santa: "santa-95", gifts: "gifts-101", games: "games-2", team: "team-96" };
 
 function preview(id, alt = "", hero = false) {
   return `<img src="./services/previews/${id}.jpg" alt="${escapeHtml(alt)}" decoding="async" ${hero ? 'fetchpriority="high"' : 'loading="lazy"'}>`;
@@ -40,25 +40,49 @@ function backLink(key = "", label = "Все услуги") {
 }
 
 function renderHome() {
-  const projects = [
-    ["market", "Карточки для линейки товаров", "Обложка, инфографика и видео", "market-58"],
-    ["family", "Семейный архив к юбилею", "Реставрация, альбом и фильм", "family-104"],
-    ["team", "Подарки для команды", "Видеооткрытка и комплект для печати", "team-96"],
+  const highlights = [
+    ["family-102","Семейный портрет","Воскресенье на веранде"],
+    ["gifts-105","Именная сказка","Лиза и тихий фонарь"],
+    ["market-36","Предметный ролик","Янтарное стекло"],
+    ["market-66","Съёмка одежды","Лён в городе"],
+    ["business-46","Себестоимость","Сколько стоит один корж"],
+    ["market-47","Карточка товара","Кружка «Песок»"]
   ];
-  return `<section class="front-exhibition"><div class="exhibit-heading"><div><p class="eyebrow">Портфолио студии</p><h1>Подарки для близких.<br><em>Дизайн для дела.</em></h1></div><p>Послушайте семейную песню, разверните открытку или рассмотрите серию карточек товара. Каждую работу можно заказать по своей истории или задаче</p></div><div class="exhibit-grid">
-    <a class="exhibit-main" href="./services/examples/party-40/"><img src="./services/examples/party-40/nina.webp" alt="Портрет Нины на обложке семейной открытки" fetchpriority="high"><span><small>Письмо от внуков</small><strong>Бабуль, сегодня чай наливаем мы</strong><b>Развернуть открытку ↗</b></span></a>
-    <a href="./services/examples/party-9/"><img src="./services/examples/party-9/cover.jpg" alt="Обложка песни Оставь на кухне свет"><span><small>Песня в подарок · 0:54</small><strong>Оставь на кухне свет</strong><b>Послушать ↗</b></span></a>
-    <a href="./services/examples/market-58/"><img src="./services/examples/market-58/organizer.webp" alt="Образец оформления товара"><span><small>Для магазина</small><strong>Три слайда для органайзера</strong><b>Рассмотреть серию ↗</b></span></a></div>
-    <div class="exhibit-footer"><a class="action" href="./services/">Открыть все 34 работы ↗</a><a href="#directions" onclick="event.preventDefault();document.getElementById('directions').scrollIntoView()">Выбрать направление ↓</a></div></section>
-  <section class="project-shelf"><h2>Заказать комплект</h2><div class="project-grid">${projects.map(([key,title,desc,picture]) =>
-    `<a class="project-tile" href="./services/projects/?set=${key}">${preview(picture)}<span><strong>${title}</strong><small>${desc}</small></span></a>`).join("")}</div></section>
-  <section id="directions"><div class="section-head"><h2>Услуги по направлениям</h2></div><nav class="menu" aria-label="Рубрики услуг">${Object.entries(data.categories).map(([key,title]) => categoryLink(key,title)).join("")}</nav></section>`;
+  const features = [
+    ["party-40","Письмо от внуков","Бабуль, сегодня чай наливаем мы","Развернуть открытку ↗"],
+    ["party-9","Песня в подарок · 0:54","Оставь на кухне свет","Послушать ↗"],
+    ["market-58","Для магазина","Три слайда для органайзера","Рассмотреть серию ↗"]
+  ];
+  const projects = [
+    ["market", "Карточки для линейки товаров", "Обложка, инфографика и видео"],
+    ["family", "Семейный архив к юбилею", "Реставрация, альбом и фильм"],
+    ["team", "Подарки для команды", "Видеооткрытка и комплект для печати"],
+  ];
+  return `<section class="front-exhibition">
+    <div class="exhibit-heading">
+      <div><p class="eyebrow">Портфолио студии</p><h1>Подарки для близких.<br><em>Дизайн для дела.</em></h1></div>
+      <div class="exhibit-intro">
+        <p>Послушайте семейную песню, разверните открытку или рассмотрите серию карточек товара. Каждую работу можно заказать по своей истории или задаче</p>
+        <div class="exhibit-footer"><a class="action" href="./services/">Открыть все 34 работы ↗</a><a href="#directions" onclick="event.preventDefault();document.getElementById('directions').scrollIntoView()">Выбрать направление ↓</a></div>
+      </div>
+    </div>
+    <div class="tiles spotlight">${highlights.map(([id,service,title],index) =>
+      `<a class="showpiece" href="./services/examples/${id}/"><span class="picture">${preview(id,"",index<2)}</span><strong>${service}</strong><small>${title}</small></a>`).join("")}</div>
+  </section>
+  <section id="directions" class="shelf"><h2>Услуги по направлениям</h2><nav class="menu" aria-label="Рубрики услуг">${Object.entries(data.categories).map(([key,title]) => categoryLink(key,title)).join("")}</nav></section>
+  <section class="shelf" aria-label="Открыть образцы"><div class="features">${features.map(([id,label,title,action]) =>
+    `<a class="feature" href="./services/examples/${id}/"><span class="picture">${preview(id)}</span><div><small>${label}</small><strong>${title}</strong><span>${action}</span></div></a>`).join("")}</div></section>
+  <section class="shelf"><h2>Заказать комплект</h2><div class="project-grid">${projects.map(([key,title,desc]) =>
+    `<a class="project-tile" href="./services/projects/?set=${key}"><strong>${title} ↗</strong><small>${desc}</small></a>`).join("")}</div></section>`;
 }
+
+
+
 function renderGroup(key) {
   const parent = Object.hasOwn(data.winter, key) ? "winter" : "";
   const links = key === "winter"
     ? `<nav class="menu" aria-label="Новогодние услуги">${Object.entries(data.winter).map(([group,title]) => categoryLink(group,title)).join("")}</nav>`
-    : `<div class="service-list">${data.services[key].map(([number,title,result]) => `<article class="service-card"><a class="thumbnail" href="./services/examples/${key}-${number}/" aria-label="Открыть образец - ${escapeHtml(title)}">${preview(key+"-"+number)}</a><div><h2><a href="#/${key}/${number}">${escapeHtml(title)}</a></h2><p>${sentence(result)}</p><div class="card-actions"><a href="./services/examples/${key}-${number}/">Образец ↗</a><a class="direct-order" href="https://t.me/studiya_neyrosetei_zakaz_bot?start=order_${key}_${number}" data-telegram>Рассчитать заказ</a></div></div></article>`).join("")}</div>`;
+    : `<div class="service-list">${data.services[key].map(([number,title,result]) => `<article class="service-card"><a class="thumbnail picture" href="./services/examples/${key}-${number}/" aria-label="Открыть образец - ${escapeHtml(title)}">${preview(key+"-"+number)}</a><div><h2><a href="#/${key}/${number}">${escapeHtml(title)}</a></h2><p>${sentence(result)}</p><div class="card-actions"><a href="./services/examples/${key}-${number}/">Образец ↗</a><a class="direct-order" href="https://t.me/studiya_neyrosetei_zakaz_bot?start=order_${key}_${number}" data-telegram>Рассчитать заказ</a></div></div></article>`).join("")}</div>`;
   return `${backLink(parent,parent ? groups.winter : "Все услуги")}<h1>${escapeHtml(groups[key])}</h1><p class="intro">${summaries[key]}</p>${links}<a class="section-link" href="https://t.me/studiya_neyrosetei/${channelPosts[key]}" data-telegram>Открыть рубрику в канале ↗</a>`;
 }
 function sampleFor(key, number) {
@@ -76,7 +100,7 @@ function renderService(key, service) {
   const questionList = questions.match(/[^?]+\?/g) || [questions];
   const orderUrl = `https://t.me/studiya_neyrosetei_zakaz_bot?start=order_${key}_${number}`;
   const sample = `./services/examples/${key}-${number}/`;
-  return `${backLink(key,groups[key])}<section class="detail"><div><h1>${escapeHtml(title)}</h1><p class="intro">${sentence(result)}</p><div class="actions"><a class="action" href="${escapeHtml(orderUrl)}" data-telegram>Рассчитать такую работу</a><a class="secondary" href="${sample}">Открыть образец ↗</a></div></div><a class="detail-art" href="${sample}" aria-label="Рассмотреть образец - ${escapeHtml(title)}">${preview(key+"-"+number,title,true)}</a></section>${sampleFor(key,number)}<section class="panel"><h2>Что нужно для расчёта</h2><ul class="questions">${questionList.map(question => `<li>${escapeHtml(question.trim())}</li>`).join("")}</ul><p>Укажите нужную дату. До начала работы мастер согласует с вами состав заказа, формат файлов, срок и стоимость. Предоплата 50%, остаток после согласования результата. Один раунд правок входит в стоимость</p><div class="actions"><a class="action" href="${escapeHtml(orderUrl)}" data-telegram>Оформить заявку в боте ↗</a><a class="secondary" href="#/terms">Оплата и правки →</a></div></section>`;
+  return `${backLink(key,groups[key])}<section class="detail"><div><h1>${escapeHtml(title)}</h1><p class="intro">${sentence(result)}</p><div class="actions"><a class="action" href="${escapeHtml(orderUrl)}" data-telegram>Рассчитать такую работу</a><a class="secondary" href="${sample}">Открыть образец ↗</a></div></div><a class="detail-art picture" href="${sample}" aria-label="Рассмотреть образец - ${escapeHtml(title)}">${preview(key+"-"+number,title,true)}</a></section>${sampleFor(key,number)}<section class="panel"><h2>Что нужно для расчёта</h2><ul class="questions">${questionList.map(question => `<li>${escapeHtml(question.trim())}</li>`).join("")}</ul><p>Укажите нужную дату. До начала работы мастер согласует с вами состав заказа, формат файлов, срок и стоимость. Предоплата 50%, остаток после согласования результата. Один раунд правок входит в стоимость</p><div class="actions"><a class="action" href="${escapeHtml(orderUrl)}" data-telegram>Оформить заявку в боте ↗</a><a class="secondary" href="#/terms">Оплата и правки →</a></div></section>`;
 }
 function renderTerms() {
   return `${backLink()}<h1>Стоимость и заказ</h1><section class="panel"><ol class="steps"><li>Выберите услугу и напишите, какой результат хотите получить</li><li>Пришлите исходные материалы и укажите нужную дату</li><li>До начала работы согласуем состав заказа, срок, формат файла и итоговую стоимость</li></ol></section><section class="panel"><h2>Оплата и правки</h2><p>50% до начала работы и 50% после согласования результата</p><p>Один раунд правок по согласованному заданию входит в стоимость. Замечания к первой версии удобно прислать одним сообщением</p></section><div class="order-actions"><a class="action" href="https://t.me/studiya_neyrosetei_zakaz_bot?start=menu" data-telegram>Открыть бот заказов ↗</a></div>`;
@@ -128,12 +152,20 @@ document.addEventListener("click", (event) => {
   }
 });
 
-if (telegram) {
+function initTelegram() {
+  if (telegram || !window.Telegram?.WebApp) return;
+  telegram = window.Telegram.WebApp;
   telegram.ready();
   telegram.expand();
   document.documentElement.dataset.theme = telegram.colorScheme;
   telegram.onEvent("themeChanged", () => { document.documentElement.dataset.theme = telegram.colorScheme; });
-  if (telegram.isVersionAtLeast?.("6.1")) telegram.BackButton.onClick(goBack);
+  if (telegram.isVersionAtLeast?.("6.1")) {
+    telegram.BackButton.onClick(goBack);
+    if (location.hash.replace(/^#\/?/, "")) telegram.BackButton.show();
+    else telegram.BackButton.hide();
+  }
 }
+document.getElementById("telegram-sdk").addEventListener("load", initTelegram, {once:true});
+initTelegram();
 window.addEventListener("hashchange", route);
 route();
